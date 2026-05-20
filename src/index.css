@@ -1,0 +1,274 @@
+/* src/index.css */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --font-sans: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: #eef1f7;
+  color: #1A1A17;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* ── CABECERA (misma estructura que CARGA_ACADEMICA) ── */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+}
+.app-header-top {
+  background: #0b1c3a;
+  color: #fff;
+  padding: 14px 22px;
+}
+.app-header-top-inner {
+  max-width: 1700px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.app-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+.app-brand {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  text-decoration: none;
+  line-height: 0;
+  background: transparent;
+}
+.app-brand img {
+  display: block;
+  height: 48px;
+  width: auto;
+  max-width: min(260px, 52vw);
+  object-fit: contain;
+  object-position: left center;
+  background: transparent;
+}
+/*
+ * Ancho máximo del bloque logo: antes era ~430px + clip-path y cortaba “Operaciones”.
+ * Si hace falta menos “aire” lateral, baja un poco max-width (sin volver a usar clip-path agresivo).
+ */
+.app-brand-crop {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: middle;
+  line-height: 0;
+  max-height: clamp(72px, 12vh, 88px);
+  width: min(640px, 78vw);
+}
+.app-brand-logo-dops {
+  display: block;
+  height: auto !important;
+  width: auto !important;
+  max-height: clamp(72px, 12vh, 88px) !important;
+  max-width: none !important;
+  mix-blend-mode: screen;
+}
+.app-brand:focus-visible {
+  outline: 2px solid rgba(96, 165, 250, 0.8);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.app-user-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #2f3d52;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  color: #5b9bd5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.app-user-avatar-icon { display: block; }
+.app-user-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.25;
+  justify-content: center;
+  text-align: left;
+}
+.app-user-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.02em;
+}
+.app-user-role {
+  font-size: 12px;
+  font-weight: 400;
+  color: #9eb0c8;
+  line-height: 1.2;
+}
+.app-header-sub {
+  background: #fff;
+  border-bottom: 1px solid #dde3ef;
+  padding: 10px 22px;
+}
+.app-header-sub-inner {
+  max-width: 1700px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+.app-header-sub-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+.app-header-title {
+  font-size: clamp(22px, 2.4vw, 30px);
+  font-weight: 600;
+  color: #0b1c3a;
+  letter-spacing: 0.01em;
+  margin: 0;
+  flex-shrink: 0;
+  line-height: 1.2;
+  font-family: var(--font-sans);
+}
+/* Misma marca que el arte “Virtualización” — “ali” en blanco sobre azul medio */
+.app-title-highlight {
+  display: inline-block;
+  background: #3d6fb5;
+  color: #fff;
+  font-weight: 600;
+  padding: 0.05em 0.14em 0.06em;
+  margin: 0 0.02em;
+  border-radius: 3px;
+  line-height: 1.1;
+  vertical-align: baseline;
+}
+.app-header-sub-top .app-source-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #1a1a17;
+  background: #e8eef7;
+  border: 1px solid #c5d4e8;
+  border-radius: 999px;
+  padding: 6px 14px;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+.app-source-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #243d6e;
+  flex-shrink: 0;
+}
+.app-header-desc {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 400;
+  color: #4a5568;
+  line-height: 1.45;
+  max-width: 900px;
+}
+.app-header-desc strong {
+  color: #0b1c3a;
+  font-weight: 600;
+}
+
+/* ── BODY ── */
+.pg { padding:14px 26px 20px; display:flex; flex-direction:column; gap:11px; }
+
+/* ── SECTION LABEL ── */
+.sec-lbl { font-size:9px; font-weight:600; letter-spacing:.18em; color:#8A8A84; text-transform:uppercase; padding-left:2px; }
+
+/* ── KPI STRIP ── */
+.kpis { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; }
+.kc { background:#fff; border-radius:5px; padding:12px 14px; border-top:3px solid var(--ac); }
+.kc-lbl { font-size:9px; font-weight:600; color:#8A8A84; letter-spacing:.08em; text-transform:uppercase; margin-bottom:5px; }
+.kc-val { font-family: var(--font-sans); font-size:26px; font-weight:700; color:#1A1A17; line-height:1; margin-bottom:3px; }
+.kc-ctx { font-size:10px; color:#9A9A94; line-height:1.35; }
+.kc-track { height:3px; background:#e8ecf4; border-radius:2px; margin-top:8px; overflow:hidden; }
+.kc-fill  { height:3px; border-radius:2px; }
+
+/* ── GRID ROWS ── */
+.row  { display:grid; gap:10px; }
+.c2a  { grid-template-columns:1.25fr 1fr; }
+.c2b  { grid-template-columns:1fr 1.15fr; }
+.c2c  { grid-template-columns:1fr 1fr; }
+.c2d  { grid-template-columns:1fr 1fr; }
+
+/* ── CARD ── */
+.cd { background:#fff; border-radius:5px; padding:14px 16px; }
+.ct { font-family: var(--font-sans); font-size:10.5px; font-weight:600; color:#0D1F3C; letter-spacing:.015em; line-height:1.4; margin-bottom:2px; }
+.cs { font-size:10px; color:#9A9A94; font-weight:300; margin-bottom:10px; }
+
+/* ── LEGEND ── */
+.legend { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:8px; }
+.legend span { display:flex; align-items:center; gap:4px; font-size:10px; color:#666660; }
+.ld { width:8px; height:8px; border-radius:1px; display:inline-block; flex-shrink:0; }
+
+/* ── DOT MATRIX ── */
+.dot-row  { display:flex; align-items:center; gap:0; margin-bottom:7px; }
+.dot-lbl  { font-size:10px; color:#555550; font-weight:500; width:120px; flex-shrink:0; text-align:right; padding-right:12px; }
+.dots     { display:flex; flex-wrap:wrap; gap:5px; align-items:center; }
+.dot      { width:14px; height:14px; border-radius:50%; display:inline-block; flex-shrink:0; }
+.dot-pct  { font-size:10px; color:#9A9A94; margin-left:8px; }
+
+/* ── TABLE ── */
+.tbl-wrap     { overflow-x:auto; max-height:420px; overflow-y:auto; border:.5px solid #E0DED8; border-radius:4px; }
+.tbl-filters  { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; align-items:center; }
+.tbl-filters select {
+  font-family:inherit; font-size:10px; padding:4px 8px;
+  border:.5px solid #CCC; border-radius:3px; background:#fff; color:#333; cursor:pointer;
+}
+.tbl-count { font-size:10px; color:#9A9A94; margin-left:4px; }
+table       { width:100%; border-collapse:collapse; font-size:10.5px; }
+thead th    {
+  padding:7px 8px; text-align:left; font-weight:600; font-size:9px;
+  letter-spacing:.06em; white-space:nowrap; position:sticky; top:0; z-index:2;
+  background:#0D1F3C; color:#fff; cursor:pointer; user-select:none;
+}
+thead th:hover { background:#1B3A6B; }
+tbody tr  { border-bottom:.5px solid #EEECEA; }
+tbody tr:hover { background:#F5F4F0 !important; }
+tbody td  { padding:5px 8px; white-space:nowrap; }
+.badge {
+  display:inline-block; padding:1px 6px; border-radius:2px;
+  font-size:9px; font-weight:500;
+}
+.badge-ok    { background:#EEF3FA; color:#1B5FAA; border:.5px solid #B5D0F0; }
+.badge-pend  { background:#F5F5F2; color:#888882; border:.5px solid #DDD; }
+.badge-p1    { background:#E8EEF8; color:#1B5FAA; font-weight:700; }
+.badge-p2    { background:#F2EEF8; color:#7B5EA0; font-weight:700; }
+.badge-completo   { background:#EEF3FA; color:#1B5FAA; border:1px solid #1B5FAA40; font-weight:600; }
+.badge-fab        { background:#FEF5E8; color:#D47A00; border:1px solid #D47A0040; font-weight:600; }
+.badge-proyectado { background:#F9F8F6; color:#9A9A94; border:1px solid #CCC40;    font-weight:600; }
+.cell-vencida  { background:#FDE8E6 !important; color:#B83030 !important; font-weight:600; }
+.cell-proxima  { background:#FEF0CC !important; color:#8A5C00 !important; }
+.mod-virtual   { color:#1B5FAA; }
+.mod-hibrida   { color:#C06030; }
+
+/* ── FOOTER ── */
+.ft {
+  padding:7px 26px; display:flex; justify-content:space-between;
+  font-size:9.5px; color:#9A9A90; border-top:.5px solid #D4D4CE;
+}

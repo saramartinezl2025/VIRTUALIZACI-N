@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Virtualización Vertical · CUN 2025–2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Carga estilos aunque falle el JS (pantalla blanca = bundle no ejecutó o #root vacío) -->
+    <link rel="stylesheet" href="/src/index.css" />
+  </head>
+  <!-- Fondo y color por defecto: sin depender solo del import en main.jsx -->
+  <body style="margin:0;background:#eef1f7;color:#1A1A17;min-height:100vh">
+    <noscript>
+      <p style="padding:24px;font-family:system-ui,sans-serif">Activa JavaScript para ver el tablero.</p>
+    </noscript>
+    <div id="root">
+      <p
+        id="shell-loading"
+        style="margin:0;padding:28px 34px;font-family:Montserrat,system-ui,sans-serif;font-size:15px;color:#333;max-width:42rem;line-height:1.5"
+      >
+        <strong>Cargando tablero…</strong><br />
+        Si en unos segundos no ves el informe (cabecera azul), abre <strong>F12</strong> → pestaña
+        <strong>Consola</strong> y <strong>Red</strong>; comprueba que <code>main.jsx</code> no aparezca en rojo
+        (fallo de red o error de script). Reinicia el servidor con <code>npm run dev</code> en la carpeta del proyecto.
+      </p>
+    </div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

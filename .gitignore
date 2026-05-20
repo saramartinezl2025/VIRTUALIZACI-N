@@ -1,0 +1,19 @@
+# Dependencias y build local
+node_modules/
+dist/
+
+# Vite / entorno
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+
+# Editor
+.idea/
+.vscode/
+*.swp
+
+# Windows
+desktop.ini
+Thumbs.db
